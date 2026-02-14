@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    command: node --watch src/index.js
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/src:/app/src
+
+  frontend:
+    build:
+      context: ./frontend
+      target: deps
+    command: npx vite dev --host
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/svelte.config.js:/app/svelte.config.js
+      - ./frontend/vite.config.js:/app/vite.config.js
+    depends_on:
+      - backend
