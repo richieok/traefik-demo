@@ -11,7 +11,7 @@ services:
       - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
       - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
       - "--certificatesresolvers.le.acme.tlschallenge=true"
-      - "--certificatesresolvers.le.acme.email=richie.okoro@gmail.com"
+      - "--certificatesresolvers.le.acme.email=${ACME_EMAIL}"
       - "--certificatesresolvers.le.acme.storage=/letsencrypt/acme.json"
     ports:
       - "80:80"
@@ -28,7 +28,7 @@ services:
       target: production
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.backend.rule=Host(`devconzero.com.ng`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.backend.rule=Host(`${DOMAIN}`) && PathPrefix(`/api`)"
       - "traefik.http.routers.backend.entrypoints=websecure"
       - "traefik.http.routers.backend.tls.certresolver=le"
       - "traefik.http.routers.backend.priority=20"
@@ -41,10 +41,10 @@ services:
       context: ./frontend
       target: production
     environment:
-      - ORIGIN=https://devconzero.com.ng
+      - ORIGIN=https://${DOMAIN}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.frontend.rule=Host(`devconzero.com.ng`)"
+      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=le"
       - "traefik.http.routers.frontend.priority=10"
