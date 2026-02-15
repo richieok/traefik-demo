@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.0
+    image: traefik:v3.3
     command:
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
@@ -26,7 +26,7 @@ services:
       target: production
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.backend.rule=Host(`qubit.com.ng`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.backend.rule=Host(`devconzero.com.ng`) && PathPrefix(`/api`)"
       - "traefik.http.routers.backend.entrypoints=websecure"
       - "traefik.http.routers.backend.tls.certresolver=le"
       - "traefik.http.routers.backend.priority=20"
@@ -39,10 +39,10 @@ services:
       context: ./frontend
       target: production
     environment:
-      - ORIGIN=https://qubit.com.ng
+      - ORIGIN=https://devconzero.com.ng
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.frontend.rule=Host(`qubit.com.ng`)"
+      - "traefik.http.routers.frontend.rule=Host(`devconzero.com.ng`)"
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=le"
       - "traefik.http.routers.frontend.priority=10"
