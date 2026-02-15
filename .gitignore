@@ -6,3 +6,4 @@ frontend/.svelte-kit
 frontend/build
 frontend/.env
 frontend/.env.local
+cloudformation
